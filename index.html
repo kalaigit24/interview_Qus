@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angular Interview Questions – 3 Years Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #141c2e;
+    --border: #1e2d4a;
+    --accent: #e74c3c;
+    --accent2: #dd0031;
+    --blue: #3b82f6;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(231,76,60,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(231,76,60,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header {
+    position: relative;
+    z-index: 10;
+    padding: 48px 32px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(231,76,60,0.05) 0%, transparent 100%);
+  }
+
+  .header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(231,76,60,0.15);
+    border: 1px solid rgba(231,76,60,0.3);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    font-family: var(--mono);
+  }
+
+  .stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  .stat strong {
+    color: var(--text);
+  }
+
+  /* Filter tabs */
+  .filters {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(10,14,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+  }
+
+  .filters-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filters-inner::-webkit-scrollbar { display: none; }
+
+  .tab {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .tab:hover { color: var(--text); }
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Main content */
+  .main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .section-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .questions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .q-card:hover {
+    border-color: rgba(231,76,60,0.3);
+    transform: translateX(4px);
+  }
+
+  .q-card.open {
+    border-color: rgba(231,76,60,0.5);
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    user-select: none;
+  }
+
+  .q-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    min-width: 28px;
+    opacity: 0.7;
+  }
+
+  .q-text {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .q-tags {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-core { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.2); }
+  .tag-perf { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.2); }
+  .tag-adv  { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.2); }
+  .tag-rxjs { background: rgba(168,85,247,0.15); color: #c084fc; border: 1px solid rgba(168,85,247,0.2); }
+  .tag-test { background: rgba(236,72,153,0.15); color: #f472b6; border: 1px solid rgba(236,72,153,0.2); }
+
+  .q-chevron {
+    color: var(--muted);
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .q-card.open .q-chevron { transform: rotate(180deg); }
+
+  .q-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 20px 20px 20px 64px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #94a3b8;
+    animation: slideDown 0.25s ease;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-card.open .q-body { display: block; }
+
+  .q-body p { margin-bottom: 12px; }
+  .q-body p:last-child { margin-bottom: 0; }
+
+  .q-body code {
+    background: rgba(231,76,60,0.1);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .q-body pre {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 12px 0;
+    color: #c9d1d9;
+  }
+
+  .key-point {
+    background: rgba(16,185,129,0.08);
+    border-left: 3px solid var(--green);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #6ee7b7;
+  }
+
+  .hidden { display: none !important; }
+
+  footer {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    position: relative;
+    z-index: 5;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="badge">Angular Interview Prep</div>
+    <h1>Technical Questions<br>for <span>3 Years</span> Experience</h1>
+    <p class="subtitle">// Angular Developer Interview Guide — Mid-Level</p>
+    <div class="stats">
+      <div class="stat"><strong>40</strong>&nbsp;Questions</div>
+      <div class="stat"><strong>6</strong>&nbsp;Categories</div>
+      <div class="stat"><strong>Mid-Level</strong>&nbsp;Difficulty</div>
+    </div>
+  </div>
+</header>
+
+<nav class="filters">
+  <div class="filters-inner">
+    <button class="tab active" onclick="filterTab('all', this)">All</button>
+    <button class="tab" onclick="filterTab('core', this)">Core Concepts</button>
+    <button class="tab" onclick="filterTab('perf', this)">Performance</button>
+    <button class="tab" onclick="filterTab('rxjs', this)">RxJS</button>
+    <button class="tab" onclick="filterTab('adv', this)">Advanced</button>
+    <button class="tab" onclick="filterTab('test', this)">Testing</button>
+  </div>
+</nav>
+
+<main class="main" id="main">
+
+  <!-- CORE CONCEPTS -->
+  <div class="section-title" data-cat="core">Core Angular Concepts</div>
+  <div class="questions-grid" id="core-section">
+
+    <div class="q-card" data-cat="core" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">01</span>
+        <span class="q-text">What is the difference between <code>ngOnInit</code> and constructor in Angular?</span>
+        <div class="q-tags"><span class="tag tag-core">Core</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>Constructor</strong> is a TypeScript/JavaScript class feature called when the class is instantiated. It is used for dependency injection — Angular injects services here. You should avoid heavy logic in constructors.</p>
+        <p><strong>ngOnInit</strong> is an Angular lifecycle hook called after Angular has initialized all data-bound properties. This is the right place to put initialization logic, API calls, or any work that depends on <code>@Input()</code> values.</p>
+        <div class="key-point">💡 Rule of thumb: Use constructor only for DI. Use ngOnInit for everything else.</div>
+        <pre>constructor(private userService: UserService) {}
+// Angular injects service here
+
+ngOnInit(): void {
+  this.users = this.userService.getUsers(); // correct place
+}</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="core" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">02</span>
+        <span class="q-text">Explain Angular's Change Detection mechanism. What is <code>ChangeDetectionStrategy.OnPush</code>?</span>
+        <div class="q-tags"><span class="tag tag-core">Core</span><span class="tag tag-perf">Perf</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>By default, Angular uses <strong>Default</strong> change detection — it checks every component in the tree on each event, timer, or async operation.</p>
+        <p><strong>OnPush</strong> tells Angular to only re-render when:</p>
+        <p>1. An <code>@Input()</code> reference changes<br>2. An event originates from the component or its children<br>3. <code>async</code> pipe resolves a new value<br>4. You manually call <code>markForCheck()</code></p>
+        <div class="key-point">💡 OnPush can dramatically reduce unnecessary re-renders in large apps.</div>
+        <pre>@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class MyComponent {
+  @Input() data: any; // Only re-renders if reference changes
+}</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="core" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">03</span>
+        <span class="q-text">What are Angular lifecycle hooks? List them in order.</span>
+        <div class="q-tags"><span class="tag tag-core">Core</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Angular calls lifecycle hooks in this order:</p>
+        <pre>1. ngOnChanges      — Input properties change
+2. ngOnInit         — Component initialized
+3. ngDoCheck        — Custom change detection
+4. ngAfterContentInit    — Projected content ready
+5. ngAfterContentChecked — After content check
+6. ngAfterViewInit       — View/child views ready
+7. ngAfterViewChecked    — After view check
+8. ngOnDestroy      — Before component destruction</pre>
+        <div class="key-point">💡 ngOnChanges fires before ngOnInit and every time an @Input changes.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="core" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">04</span>
+        <span class="q-text">What is the difference between <code>ViewChild</code> and <code>ContentChild</code>?</span>
+        <div class="q-tags"><span class="tag tag-core">Core</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>ViewChild</strong> accesses elements or components that are defined in the component's own template.</p>
+        <p><strong>ContentChild</strong> accesses elements projected into the component via <code>&lt;ng-content&gt;</code>.</p>
+        <pre>// ViewChild — defined in THIS component's template
+@ViewChild('myInput') inputRef: ElementRef;
+
+// ContentChild — projected from parent via ng-content
+@ContentChild(HeaderComponent) header: HeaderComponent;</pre>
+        <div class="key-point">💡 ViewChild is available in ngAfterViewInit. ContentChild in ngAfterContentInit.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="core" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">05</span>
+        <span class="q-text">What is Lazy Loading in Angular and how do you implement it?</span>
+        <div class="q-tags"><span class="tag tag-core">Core</span><span class="tag tag-perf">Perf</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Lazy loading loads feature modules only when the user navigates to their route, reducing the initial bundle size.</p>
+        <pre>// app-routing.module.ts
+{
+  path: 'admin',
+  loadChildren: () =>
+    import('./admin/admin.module').then(m => m.AdminModule)
+}</pre>
+        <div class="key-point">💡 In Angular 14+, you can lazy-load standalone components directly without a module.</div>
+        <pre>// Standalone component lazy loading
+{
+  path: 'dashboard',
+  loadComponent: () =>
+    import('./dashboard.component').then(c => c.DashboardComponent)
+}</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="core" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">06</span>
+        <span class="q-text">What is the difference between <code>Subject</code>, <code>BehaviorSubject</code>, and <code>ReplaySubject</code>?</span>
+        <div class="q-tags"><span class="tag tag-rxjs">RxJS</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>Subject</strong> — No initial value, late subscribers miss previous emissions.</p>
+        <p><strong>BehaviorSubject</strong> — Requires initial value, new subscribers immediately get the last emitted value.</p>
+        <p><strong>ReplaySubject(n)</strong> — Replays the last n values to new subscribers.</p>
+        <pre>const bs = new BehaviorSubject('init');
+bs.subscribe(v => console.log(v)); // 'init' emitted immediately
+bs.next('hello');
+
+const rs = new ReplaySubject(2);
+rs.next(1); rs.next(2); rs.next(3);
+rs.subscribe(v => console.log(v)); // logs: 2, 3</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="core" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">07</span>
+        <span class="q-text">What are Angular Decorators? Name at least 5.</span>
+        <div class="q-tags"><span class="tag tag-core">Core</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Decorators are TypeScript metadata functions that tell Angular how to process a class.</p>
+        <pre>@NgModule()      — Defines a module
+@Component()     — Declares a component
+@Injectable()    — Marks class as injectable service
+@Directive()     — Creates a custom directive
+@Pipe()          — Creates a custom pipe
+@Input()         — Declares an input property
+@Output()        — Declares an output EventEmitter
+@ViewChild()     — Accesses child component/element
+@HostListener()  — Listens to host element events</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="core" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">08</span>
+        <span class="q-text">What is the difference between Template-driven and Reactive Forms?</span>
+        <div class="q-tags"><span class="tag tag-core">Core</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>Template-driven</strong>: Form logic lives in the HTML template using <code>ngModel</code>. Simpler, less boilerplate. Good for simple forms.</p>
+        <p><strong>Reactive</strong>: Form logic is defined in the component class using <code>FormGroup</code>, <code>FormControl</code>. More explicit, testable, scalable. Preferred for complex forms.</p>
+        <pre>// Reactive Form example
+this.form = this.fb.group({
+  email: ['', [Validators.required, Validators.email]],
+  password: ['', Validators.minLength(8)]
+});</pre>
+        <div class="key-point">💡 Reactive forms are preferred in enterprise apps for better testability and type safety.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PERFORMANCE -->
+  <div class="section-title" data-cat="perf">Performance Optimization</div>
+  <div class="questions-grid" id="perf-section">
+
+    <div class="q-card" data-cat="perf" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">09</span>
+        <span class="q-text">How do you optimize performance in an Angular application?</span>
+        <div class="q-tags"><span class="tag tag-perf">Perf</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>Key strategies:</strong></p>
+        <p>1. <code>OnPush</code> change detection to reduce unnecessary checks</p>
+        <p>2. <strong>Lazy loading</strong> feature modules/components</p>
+        <p>3. <strong>TrackBy</strong> in <code>*ngFor</code> to avoid full DOM re-renders</p>
+        <p>4. Use <strong>async pipe</strong> instead of manual subscriptions</p>
+        <p>5. <strong>Virtual scrolling</strong> for large lists (CDK)</p>
+        <p>6. <strong>Tree shaking</strong> and proper bundle analysis</p>
+        <p>7. Use <strong>pure pipes</strong> instead of methods in templates</p>
+        <div class="key-point">💡 In Angular 17+, the new control flow (@for, @if) is more performant than *ngFor/*ngIf.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="perf" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">10</span>
+        <span class="q-text">What is <code>trackBy</code> in <code>*ngFor</code> and why is it important?</span>
+        <div class="q-tags"><span class="tag tag-perf">Perf</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Without <code>trackBy</code>, Angular re-renders ALL DOM elements in a list when data changes. With <code>trackBy</code>, Angular only re-renders elements whose tracked identity changed.</p>
+        <pre>// Template
+*ngFor="let item of items; trackBy: trackById"
+
+// Component
+trackById(index: number, item: Item): number {
+  return item.id; // stable identity
+}</pre>
+        <div class="key-point">💡 Critical for lists of 50+ items. Without it, even adding one item causes full list re-render.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="perf" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">11</span>
+        <span class="q-text">What is Ahead-of-Time (AOT) compilation and its advantages?</span>
+        <div class="q-tags"><span class="tag tag-perf">Perf</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>JIT (Just-in-Time)</strong>: Templates compiled in the browser at runtime.</p>
+        <p><strong>AOT (Ahead-of-Time)</strong>: Templates compiled during the build process.</p>
+        <p><strong>AOT Advantages:</strong></p>
+        <p>✓ Faster rendering (no compile step at runtime)<br>✓ Smaller bundles (Angular compiler not shipped)<br>✓ Template errors caught at build time<br>✓ More secure (no eval() in browser)</p>
+        <div class="key-point">💡 AOT is the default since Angular 9+ (Ivy renderer).</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="perf" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">12</span>
+        <span class="q-text">What is the <code>async</code> pipe and how does it help with memory leaks?</span>
+        <div class="q-tags"><span class="tag tag-perf">Perf</span><span class="tag tag-rxjs">RxJS</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>The <code>async</code> pipe subscribes to an Observable or Promise and returns the latest emitted value. It automatically <strong>unsubscribes</strong> when the component is destroyed, preventing memory leaks.</p>
+        <pre>// Template — no manual subscription needed
+&lt;div *ngIf="data$ | async as data"&gt;
+  {{ data.name }}
+&lt;/div&gt;
+
+// Component — no ngOnDestroy needed
+data$ = this.service.getData(); // Observable</pre>
+        <div class="key-point">💡 Prefer async pipe over manual subscribe/unsubscribe patterns.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RXJS -->
+  <div class="section-title" data-cat="rxjs">RxJS & Observables</div>
+  <div class="questions-grid" id="rxjs-section">
+
+    <div class="q-card" data-cat="rxjs" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">13</span>
+        <span class="q-text">What is the difference between <code>switchMap</code>, <code>mergeMap</code>, <code>concatMap</code>, and <code>exhaustMap</code>?</span>
+        <div class="q-tags"><span class="tag tag-rxjs">RxJS</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>switchMap</strong>: Cancels previous inner observable when new one arrives. Use for search/autocomplete.</p>
+        <p><strong>mergeMap</strong>: Runs all inner observables concurrently. Use for parallel requests.</p>
+        <p><strong>concatMap</strong>: Queues inner observables, runs sequentially. Use for ordered operations.</p>
+        <p><strong>exhaustMap</strong>: Ignores new emissions while inner observable is active. Use for login/submit buttons.</p>
+        <pre>// Search: cancel old, use new
+search$.pipe(switchMap(q => this.api.search(q)));
+
+// Login: ignore clicks while request is running
+loginClick$.pipe(exhaustMap(() => this.auth.login()));</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="rxjs" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">14</span>
+        <span class="q-text">How do you prevent memory leaks with RxJS in Angular?</span>
+        <div class="q-tags"><span class="tag tag-rxjs">RxJS</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Common approaches to unsubscribe:</p>
+        <pre>// 1. Async pipe (preferred)
+data$ | async
+
+// 2. takeUntil pattern
+private destroy$ = new Subject&lt;void&gt;();
+
+ngOnInit() {
+  this.data$.pipe(takeUntil(this.destroy$)).subscribe();
+}
+ngOnDestroy() {
+  this.destroy$.next();
+  this.destroy$.complete();
+}
+
+// 3. takeUntilDestroyed (Angular 16+)
+data$.pipe(takeUntilDestroyed()).subscribe();</pre>
+        <div class="key-point">💡 In Angular 16+, takeUntilDestroyed() is the cleanest approach.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="rxjs" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">15</span>
+        <span class="q-text">What is <code>debounceTime</code> vs <code>throttleTime</code>?</span>
+        <div class="q-tags"><span class="tag tag-rxjs">RxJS</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>debounceTime(ms)</strong>: Waits until emissions stop for ms milliseconds, then emits the last value. Classic use: search input — only search after user stops typing.</p>
+        <p><strong>throttleTime(ms)</strong>: Emits the first value, then ignores emissions for ms milliseconds. Use for scroll events or button rate-limiting.</p>
+        <pre>// Search: wait 300ms after last keystroke
+searchInput.valueChanges.pipe(
+  debounceTime(300),
+  distinctUntilChanged(),
+  switchMap(q => this.api.search(q))
+);</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="rxjs" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">16</span>
+        <span class="q-text">What is the difference between <code>forkJoin</code>, <code>combineLatest</code>, and <code>zip</code>?</span>
+        <div class="q-tags"><span class="tag tag-rxjs">RxJS</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>forkJoin</strong>: Waits for all observables to complete, emits their last values as an array. Like Promise.all(). Use for parallel HTTP calls.</p>
+        <p><strong>combineLatest</strong>: Emits when ANY observable emits (after all have emitted once). Ideal for combining live streams like form fields.</p>
+        <p><strong>zip</strong>: Pairs emissions by index. Emits only when all sources have emitted. Rarely used.</p>
+        <pre>// Parallel HTTP requests
+forkJoin([
+  this.api.getUser(1),
+  this.api.getPosts()
+]).subscribe(([user, posts]) => ...);</pre>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ADVANCED -->
+  <div class="section-title" data-cat="adv">Advanced Topics</div>
+  <div class="questions-grid" id="adv-section">
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">17</span>
+        <span class="q-text">What are Angular Guards? What types exist?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Guards control route access. Types:</p>
+        <p><strong>canActivate</strong>: Can the user access this route?<br>
+        <strong>canActivateChild</strong>: Can they access child routes?<br>
+        <strong>canDeactivate</strong>: Can they leave this route? (unsaved changes)<br>
+        <strong>canMatch</strong>: Should this route even match? (Angular 14+)<br>
+        <strong>resolve</strong>: Pre-fetch data before route loads</p>
+        <pre>// Functional guard (Angular 14+, preferred)
+export const authGuard: CanActivateFn = (route, state) => {
+  return inject(AuthService).isLoggedIn()
+    ? true
+    : inject(Router).createUrlTree(['/login']);
+};</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">18</span>
+        <span class="q-text">What are Standalone Components in Angular?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Introduced in Angular 14, standalone components don't need to be declared in an NgModule. They manage their own dependencies via the <code>imports</code> array.</p>
+        <pre>@Component({
+  standalone: true,
+  imports: [CommonModule, RouterModule, FormsModule],
+  template: `&lt;h1&gt;Hello&lt;/h1&gt;`
+})
+export class MyComponent {}</pre>
+        <div class="key-point">💡 In Angular 17+, standalone is the default. NgModule-based apps are being phased out.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">19</span>
+        <span class="q-text">What are Angular Signals and how do they differ from Observables?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Introduced in Angular 16, <strong>Signals</strong> are a reactive primitive for fine-grained reactivity.</p>
+        <pre>// Signal — synchronous, always has a value
+count = signal(0);
+doubled = computed(() => this.count() * 2);
+
+increment() {
+  this.count.update(v => v + 1);
+}
+
+// Template: no async pipe needed
+{{ count() }}</pre>
+        <p><strong>Key differences:</strong> Signals are synchronous, always have a current value, and integrate with Angular's new fine-grained change detection. Observables are asynchronous, stream-oriented, and need unsubscription.</p>
+        <div class="key-point">💡 Signals will replace ZoneJS-based change detection in future Angular versions.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">20</span>
+        <span class="q-text">What is the difference between <code>providedIn: 'root'</code> vs providing in a module/component?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>providedIn: 'root'</strong> — Singleton, available app-wide, tree-shakeable (removed from bundle if not used).</p>
+        <p><strong>Module providers</strong> — Scoped to the module and its children. Each lazy-loaded module gets its own instance.</p>
+        <p><strong>Component providers</strong> — New instance for each component instance. Destroyed when component is destroyed.</p>
+        <pre>// App-wide singleton
+@Injectable({ providedIn: 'root' })
+
+// New instance per component
+@Component({
+  providers: [LocalStateService] // own instance
+})</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">21</span>
+        <span class="q-text">What are HTTP Interceptors and how do you use them?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Interceptors sit in the HTTP pipeline and can transform requests and responses globally.</p>
+        <pre>@Injectable()
+export class AuthInterceptor implements HttpInterceptor {
+  intercept(req: HttpRequest&lt;any&gt;, next: HttpHandler) {
+    const token = localStorage.getItem('token');
+    const cloned = req.clone({
+      headers: req.headers.set('Authorization', `Bearer ${token}`)
+    });
+    return next.handle(cloned);
+  }
+}</pre>
+        <div class="key-point">💡 Common uses: adding auth headers, logging, error handling, loading spinners.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">22</span>
+        <span class="q-text">What is Content Projection (<code>ng-content</code>) in Angular?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Content projection allows a component to accept and render external HTML inside it — similar to slots in Web Components.</p>
+        <pre>// card.component.html
+&lt;div class="card"&gt;
+  &lt;ng-content select="[header]"&gt;&lt;/ng-content&gt;
+  &lt;ng-content&gt;&lt;/ng-content&gt; &lt;!-- default slot --&gt;
+&lt;/div&gt;
+
+// Usage
+&lt;app-card&gt;
+  &lt;h2 header&gt;Title&lt;/h2&gt;
+  &lt;p&gt;Body content goes here&lt;/p&gt;
+&lt;/app-card&gt;</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">23</span>
+        <span class="q-text">What is the Angular Router's <code>resolve</code> guard? When to use it?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>A <strong>Resolve</strong> guard pre-fetches data before a route activates, ensuring the component always has data when it loads — no loading states in the component needed.</p>
+        <pre>export const userResolver: ResolveFn&lt;User&gt; = (route) => {
+  return inject(UserService).getUser(route.params['id']);
+};
+
+// Route config
+{
+  path: 'user/:id',
+  component: UserComponent,
+  resolve: { user: userResolver }
+}
+
+// Component
+ngOnInit() {
+  this.user = this.route.snapshot.data['user'];
+}</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">24</span>
+        <span class="q-text">What is NgRx and when should you use it?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>NgRx is a Redux-inspired state management library for Angular using RxJS. It follows the pattern: <strong>Actions → Reducers → Store → Selectors → Effects</strong>.</p>
+        <p><strong>Use NgRx when:</strong><br>
+        • Multiple components share complex state<br>
+        • State needs to persist across routes<br>
+        • Complex async flows with side effects<br>
+        • Team needs predictable, traceable state changes</p>
+        <div class="key-point">💡 For simpler apps, a shared service with BehaviorSubject or Signals is usually enough.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">25</span>
+        <span class="q-text">What is the difference between a pure and impure pipe?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>Pure pipe (default)</strong>: Only re-executes when the input reference changes. More performant.</p>
+        <p><strong>Impure pipe</strong>: Re-executes on every change detection cycle. Use only when you need to detect internal changes in objects/arrays.</p>
+        <pre>@Pipe({
+  name: 'filter',
+  pure: false // impure — runs every CD cycle
+})
+export class FilterPipe implements PipeTransform {
+  transform(items: any[], search: string) {
+    return items.filter(i => i.name.includes(search));
+  }
+}</pre>
+        <div class="key-point">💡 Impure pipes can hurt performance. Often better to use computed() or a signal instead.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">26</span>
+        <span class="q-text">What are Angular Directives? Difference between Structural and Attribute directives?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>Structural Directives</strong> modify the DOM structure (add/remove elements). They use the <code>*</code> prefix. Examples: <code>*ngIf</code>, <code>*ngFor</code>, <code>*ngSwitch</code>.</p>
+        <p><strong>Attribute Directives</strong> modify the appearance or behavior of existing elements. Examples: <code>ngClass</code>, <code>ngStyle</code>, custom directives.</p>
+        <pre>// Custom attribute directive
+@Directive({ selector: '[appHighlight]' })
+export class HighlightDirective {
+  @HostListener('mouseenter')
+  onMouseEnter() {
+    this.el.nativeElement.style.background = 'yellow';
+  }
+  constructor(private el: ElementRef) {}
+}</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">27</span>
+        <span class="q-text">How does Angular's Dependency Injection system work?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Angular's DI system uses a hierarchical injector tree: Root → Module → Component. When a dependency is requested, Angular walks up the injector tree until it finds a provider.</p>
+        <pre>// Injection tokens for non-class dependencies
+const API_URL = new InjectionToken&lt;string&gt;('API_URL');
+
+// Providing
+providers: [{ provide: API_URL, useValue: 'https://api.example.com' }]
+
+// Consuming
+constructor(@Inject(API_URL) private apiUrl: string) {}</pre>
+        <div class="key-point">💡 In Angular 14+, you can also use inject() function instead of constructor injection.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">28</span>
+        <span class="q-text">What is Zone.js and what role does it play in Angular?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Zone.js patches browser async APIs (setTimeout, Promises, events) to notify Angular when async tasks complete. This triggers Angular's change detection automatically.</p>
+        <p>Without Zone.js (Zoneless mode, Angular 18+), you must use Signals or manually trigger change detection.</p>
+        <div class="key-point">💡 Zoneless Angular with Signals is the future direction — faster, with no Zone.js overhead.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TESTING -->
+  <div class="section-title" data-cat="test">Testing</div>
+  <div class="questions-grid" id="test-section">
+
+    <div class="q-card" data-cat="test" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">29</span>
+        <span class="q-text">What is <code>TestBed</code> in Angular? How do you set up a component test?</span>
+        <div class="q-tags"><span class="tag tag-test">Testing</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><code>TestBed</code> is Angular's primary testing utility for creating a testing module environment for components, services, and pipes.</p>
+        <pre>describe('MyComponent', () => {
+  let fixture: ComponentFixture&lt;MyComponent&gt;;
+  let component: MyComponent;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [MyComponent],
+      imports: [HttpClientTestingModule]
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(MyComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should render title', () => {
+    const el = fixture.nativeElement.querySelector('h1');
+    expect(el.textContent).toContain('Hello');
+  });
+});</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="test" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">30</span>
+        <span class="q-text">How do you test an Angular service that uses HttpClient?</span>
+        <div class="q-tags"><span class="tag tag-test">Testing</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Use <code>HttpClientTestingModule</code> and <code>HttpTestingController</code> to mock HTTP requests without real network calls.</p>
+        <pre>beforeEach(() => {
+  TestBed.configureTestingModule({
+    imports: [HttpClientTestingModule]
+  });
+  service = TestBed.inject(UserService);
+  httpMock = TestBed.inject(HttpTestingController);
+});
+
+it('should fetch users', () => {
+  service.getUsers().subscribe(users => {
+    expect(users.length).toBe(2);
+  });
+
+  const req = httpMock.expectOne('/api/users');
+  expect(req.request.method).toBe('GET');
+  req.flush([{ id: 1 }, { id: 2 }]);
+});</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="test" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">31</span>
+        <span class="q-text">What is the difference between <code>fixture.detectChanges()</code> and <code>tick()</code> in tests?</span>
+        <div class="q-tags"><span class="tag tag-test">Testing</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>detectChanges()</strong>: Runs Angular's change detection cycle, updating the template with current component state.</p>
+        <p><strong>tick(ms)</strong>: Used inside <code>fakeAsync()</code> to simulate the passage of time, flushing async tasks like timers or Promises.</p>
+        <pre>it('should update after debounce', fakeAsync(() => {
+  component.searchInput = 'hello';
+  fixture.detectChanges();
+  tick(300); // simulate debounceTime(300)
+  fixture.detectChanges();
+  expect(component.results.length).toBeGreaterThan(0);
+}));</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="test" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">32</span>
+        <span class="q-text">How do you mock dependencies/services in Angular unit tests?</span>
+        <div class="q-tags"><span class="tag tag-test">Testing</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Use Jasmine spies or manual mocks via the <code>providers</code> array in TestBed:</p>
+        <pre>const mockUserService = {
+  getUsers: jasmine.createSpy('getUsers').and.returnValue(of([]))
+};
+
+TestBed.configureTestingModule({
+  providers: [
+    { provide: UserService, useValue: mockUserService }
+  ]
+});
+
+it('should call getUsers', () => {
+  component.ngOnInit();
+  expect(mockUserService.getUsers).toHaveBeenCalled();
+});</pre>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCENARIO -->
+  <div class="section-title" data-cat="adv">Scenario / Practical Questions</div>
+  <div class="questions-grid" id="scenario-section">
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">33</span>
+        <span class="q-text">How do you share data between sibling components?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>Option 1</strong>: Lift state to parent, pass down via @Input/@Output</p>
+        <p><strong>Option 2</strong>: Shared service with BehaviorSubject (recommended)</p>
+        <p><strong>Option 3</strong>: NgRx Store for complex global state</p>
+        <p><strong>Option 4</strong>: Signals with a shared service (Angular 16+)</p>
+        <pre>@Injectable({ providedIn: 'root' })
+export class SharedService {
+  private state = signal({ count: 0 });
+  readonly count = computed(() => this.state().count);
+
+  increment() {
+    this.state.update(s => ({ ...s, count: s.count + 1 }));
+  }
+}</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">34</span>
+        <span class="q-text">How would you implement role-based route protection?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Use a route guard that checks the user's role stored in the auth service:</p>
+        <pre>export const roleGuard: CanActivateFn = (route) => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  const requiredRole = route.data['role'];
+
+  if (auth.currentUser()?.roles.includes(requiredRole)) {
+    return true;
+  }
+  return router.createUrlTree(['/unauthorized']);
+};
+
+// Route
+{
+  path: 'admin',
+  component: AdminComponent,
+  canActivate: [roleGuard],
+  data: { role: 'ADMIN' }
+}</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">35</span>
+        <span class="q-text">How do you handle global error handling in Angular?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Implement the <code>ErrorHandler</code> interface for uncaught errors, and use an HTTP Interceptor for API errors:</p>
+        <pre>@Injectable()
+export class GlobalErrorHandler implements ErrorHandler {
+  handleError(error: any): void {
+    console.error('Global error:', error);
+    // send to logging service (Sentry, etc.)
+  }
+}
+
+// Provide
+providers: [{ provide: ErrorHandler, useClass: GlobalErrorHandler }]
+
+// HTTP errors in interceptor
+return next.handle(req).pipe(
+  catchError(err => {
+    if (err.status === 401) router.navigate(['/login']);
+    return throwError(() => err);
+  })
+);</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">36</span>
+        <span class="q-text">What is <code>ng-template</code>, <code>ng-container</code>, and <code>ng-content</code>? Differences?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>ng-template</strong>: Defines a reusable template fragment. Not rendered by default — used with structural directives or manually via TemplateRef.</p>
+        <p><strong>ng-container</strong>: A logical grouping element that renders NO DOM element. Useful for applying structural directives without adding extra DOM nodes.</p>
+        <p><strong>ng-content</strong>: Projects external content passed by the parent into the component.</p>
+        <pre>&lt;!-- ng-container: no DOM element --&gt;
+&lt;ng-container *ngIf="user"&gt;
+  &lt;p&gt;{{ user.name }}&lt;/p&gt;
+&lt;/ng-container&gt;
+
+&lt;!-- ng-template: reusable block --&gt;
+&lt;ng-template #loading&gt;&lt;p&gt;Loading...&lt;/p&gt;&lt;/ng-template&gt;</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="core" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">37</span>
+        <span class="q-text">What is the difference between <code>@Input</code> setter vs <code>ngOnChanges</code>?</span>
+        <div class="q-tags"><span class="tag tag-core">Core</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Both respond to input changes, but a <strong>setter</strong> is specific to one property and cleaner for single transformations:</p>
+        <pre>// Setter — clean, specific to one Input
+private _data: string;
+@Input() set data(value: string) {
+  this._data = value?.trim().toUpperCase();
+}
+
+// ngOnChanges — handles multiple inputs, has previousValue
+ngOnChanges(changes: SimpleChanges) {
+  if (changes['data'] && !changes['data'].firstChange) {
+    // react to change
+  }
+}</pre>
+        <div class="key-point">💡 Prefer setter for single-property transformations; ngOnChanges when you need previousValue or multiple inputs.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="perf" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">38</span>
+        <span class="q-text">What is the new Angular control flow syntax (@if, @for, @switch)?</span>
+        <div class="q-tags"><span class="tag tag-perf">Perf</span><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>Introduced in Angular 17, the new built-in control flow replaces structural directives. It's more performant and ergonomic:</p>
+        <pre>@if (user) {
+  &lt;p&gt;{{ user.name }}&lt;/p&gt;
+} @else {
+  &lt;p&gt;Not logged in&lt;/p&gt;
+}
+
+@for (item of items; track item.id) {
+  &lt;li&gt;{{ item.name }}&lt;/li&gt;
+} @empty {
+  &lt;li&gt;No items&lt;/li&gt;
+}
+
+@switch (status) {
+  @case ('active') { &lt;span&gt;Active&lt;/span&gt; }
+  @default { &lt;span&gt;Inactive&lt;/span&gt; }
+}</pre>
+        <div class="key-point">💡 @for requires track — equivalent to trackBy, enforced by default.</div>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="rxjs" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">39</span>
+        <span class="q-text">How do you implement a search with autocomplete using RxJS?</span>
+        <div class="q-tags"><span class="tag tag-rxjs">RxJS</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p>The classic RxJS pipeline for search autocomplete:</p>
+        <pre>searchControl = new FormControl('');
+results$: Observable&lt;string[]&gt;;
+
+ngOnInit() {
+  this.results$ = this.searchControl.valueChanges.pipe(
+    debounceTime(300),       // wait for user to stop typing
+    distinctUntilChanged(),  // ignore same value
+    filter(q => q.length >= 2), // min 2 chars
+    switchMap(q =>           // cancel previous request
+      this.api.search(q).pipe(
+        catchError(() => of([])) // handle errors gracefully
+      )
+    )
+  );
+}</pre>
+      </div>
+    </div>
+
+    <div class="q-card" data-cat="adv" onclick="toggle(this)">
+      <div class="q-header">
+        <span class="q-num">40</span>
+        <span class="q-text">What are some common Angular interview pitfalls and best practices to mention?</span>
+        <div class="q-tags"><span class="tag tag-adv">Advanced</span></div>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p><strong>Common mistakes to avoid mentioning doing:</strong></p>
+        <p>❌ Subscribing without unsubscribing<br>
+        ❌ Logic in templates (use pipes/computed)<br>
+        ❌ Calling methods in templates (impure, runs on every CD)<br>
+        ❌ Direct DOM manipulation (use Renderer2)<br>
+        ❌ Heavy computation in constructors</p>
+        <p><strong>Best practices to highlight:</strong></p>
+        <p>✅ OnPush + async pipe<br>
+        ✅ Smart/Dumb component pattern<br>
+        ✅ Reactive forms over template-driven<br>
+        ✅ Feature-based folder structure<br>
+        ✅ TypeScript strict mode<br>
+        ✅ Lazy loading all feature modules<br>
+        ✅ Signals for local state (Angular 16+)</p>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  Angular Interview Guide &nbsp;·&nbsp; 3 Years Experience &nbsp;·&nbsp; 40 Questions &nbsp;·&nbsp; Mid-Level Developer
+</footer>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle('open');
+  }
+
+  function filterTab(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    const cards = document.querySelectorAll('.q-card');
+    const sections = document.querySelectorAll('.section-title');
+
+    cards.forEach(c => {
+      if (cat === 'all' || c.dataset.cat === cat) {
+        c.classList.remove('hidden');
+      } else {
+        c.classList.add('hidden');
+        c.classList.remove('open');
+      }
+    });
+
+    sections.forEach(s => {
+      if (cat === 'all' || s.dataset.cat === cat) {
+        s.classList.remove('hidden');
+      } else {
+        s.classList.add('hidden');
+      }
+    });
+  }
+</script>
+</body>
+</html>
